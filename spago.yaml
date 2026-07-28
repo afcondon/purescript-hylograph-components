@@ -1,0 +1,27 @@
+workspace:
+  packageSet:
+    registry: 77.13.1
+  extraPackages: {}
+
+package:
+  name: hylograph-components
+  description: Ready-made chart components (bar, scatter, line, …) built on
+    Hylograph HATS. Typed config records, Foldable-polymorphic data, a shared
+    Theme, and coordinated-hover tooltips out of the box.
+  publish:
+    version: 0.1.0
+    license: MIT AND ISC
+    location:
+      githubOwner: afcondon
+      githubRepo: purescript-hylograph-components
+  dependencies:
+    - arrays: ">=7.3.0 <8.0.0"
+    - effect: ">=4.0.0 <5.0.0"
+    - foldable-traversable: ">=6.0.0 <7.0.0"
+    - halogen: ">=7.0.0 <8.0.0"
+    - hylograph-selection: ">=0.5.1 <0.6.0"
+    - integers: ">=6.0.0 <7.0.0"
+    - maybe: ">=6.0.0 <7.0.0"
+    - numbers: ">=9.0.1 <10.0.0"
+    - prelude: ">=6.0.2 <7.0.0"
+    - strings: ">=6.0.1 <7.0.0"

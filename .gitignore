@@ -1,0 +1,6 @@
+.spago/
+output/
+node_modules/
+.DS_Store
+.direnv/
+.psc-ide-port
