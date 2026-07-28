@@ -10,7 +10,7 @@ package:
     Theme, and coordinated-hover tooltips out of the box.
   publish:
     version: 0.1.0
-    license: MIT AND ISC
+    license: MIT
     location:
       githubOwner: afcondon
       githubRepo: purescript-hylograph-components
