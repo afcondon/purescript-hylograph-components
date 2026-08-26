@@ -107,6 +107,32 @@ config { highlightGroup = Just "quarters" }
 Matching is by `encoding.key`, which defaults to whatever identifies a row for
 that chart. Tooltips come along for free.
 
+### You must supply the CSS
+
+**This library ships no stylesheet.** Hovering assigns one of
+`.highlight-primary`, `.highlight-related` or `.highlight-dimmed` to every
+mark and leaves the presentation entirely to your page. Until you write rules
+for those classes the classification is computed correctly and is completely
+invisible — which looks exactly like coordinated hover not working.
+
+The minimum that makes it visible:
+
+```css
+.highlight-primary { opacity: 1 !important; }
+.highlight-related { opacity: 1 !important; }
+.highlight-dimmed  { opacity: 0.15 !important; }
+
+svg * { transition: opacity 0.15s, fill-opacity 0.15s; }
+```
+
+Tooltips are the exception — they render themselves and need no CSS from you,
+which is why a chart can look like it has working hover and dead highlighting
+at the same time.
+
+Charts only ever emit `Primary` and `Dimmed`; `Related` comes from the
+sibling library, where a mark can have neighbours. Style all three if you use
+both.
+
 ## Scope
 
 Anything whose geometry can be built from basic HATS elements plus scale
