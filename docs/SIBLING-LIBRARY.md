@@ -1,5 +1,20 @@
 # Proposal: `hylograph-layout-components` (sibling library)
 
+> **Status: no longer a proposal.** The package exists at
+> `purescript-hylograph-layout-components`, with Sankey as its reference
+> implementation and a demo at `purescript-hylograph-demos/layout-components/`.
+> The live roadmap and the corrections to what follows are in that repo's
+> `docs/ROADMAP.md` and `AUTHORING.md`; this file is kept as the record of
+> what was proposed, and of the three things the build settled:
+>
+> - The `Foldable t => t (Record r)` contract did **not** need to relax for
+>   Sankey — one row is one link, which is genuinely flat. It will need to
+>   relax for the hierarchy charts, and that is a per-chart decision.
+> - ParallelCoordinates and Radar stay in `hylograph-components`. Revisited as
+>   the file suggested: neither has a layout dependency.
+> - Treemap stays here too. Taking on `hylograph-layout` for the flat-data
+>   case would be a bad trade.
+
 Sibling to `hylograph-components`. Holds chart primitives whose geometry
 is computed by a `hylograph-layout` algorithm rather than hand-packed from
 basic HATS elements.
@@ -83,19 +98,16 @@ The only differences:
   flat-data case is judged simple enough to avoid the dep on `hylograph-layout`.
   Decide when the sibling library lands.
 
-## Kickoff session plan
+## Kickoff session plan — done
 
-First session on this library, probably ~1 hour:
+All six steps completed. Sankey was the right choice: its source/target/value
+shape did stress the Encoding pattern, and the answer was that the pattern
+holds unchanged.
 
-1. Scaffold the package (`spago.yaml`, directory, path-dep on `hylograph-components`).
-2. Set up demo package + extraPackages in demos workspace root.
-3. Pick one chart as the reference implementation. **Recommend: Sankey.** It's
-   the most visually distinctive chart with a layout dep, and Sankey's data
-   shape (source / target / value triples) stresses the Encoding pattern in an
-   interesting way.
-4. Write `Sankey.purs` following the authoring template. Build, bundle, serve.
-5. Write `AUTHORING.md` for the sibling with the generalisations learned.
-6. Update `docs/SIBLING-LIBRARY.md` (this file) with anything that was wrong.
+One thing the plan did not anticipate: `hylograph-components` itself needs no
+path pin from the sibling. Package set 80.8.0 carries it at 0.1.0, so the
+sibling depends on the *published* parent, and only `hylograph-layout` and
+`hylograph-graph` are pinned — and only until those two are republished.
 
 Second session onward: agent-author the rest of the presets in parallel
 (same pattern as Heatmap/BoxPlot/Treemap agents for this library). The

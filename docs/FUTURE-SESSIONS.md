@@ -141,7 +141,10 @@ Each of these is a focused session on one primitive.
 
 See `docs/SIBLING-LIBRARY.md`. Key sessions:
 
-- **E1. Scaffold + Sankey reference implementation.**
+- **E1. Scaffold + Sankey reference implementation.** *Shipped 2026-08-26.*
+  Package is `purescript-hylograph-layout-components`; demo at
+  `purescript-hylograph-demos/layout-components/`. Backlog for the sibling
+  now lives in its own `docs/ROADMAP.md`, not here.
 - **E2. Agent-author Sunburst, Chord, BubblePack, Dendrogram in parallel.**
 - **E3. `Network` / force-directed graph.** Requires Simulation-aware
   Frame variant.
