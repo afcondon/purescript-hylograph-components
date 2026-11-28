@@ -24,7 +24,7 @@
               "halogen": ">=7.0.0 <8.0.0"
             },
             {
-              "hylograph-selection": ">=0.5.1 <0.6.0"
+              "hylograph-selection": ">=0.5.1 <0.8.0"
             },
             {
               "integers": ">=6.0.0 <7.0.0"
@@ -707,7 +707,9 @@
         "zipperarray": "2.0.0"
       }
     },
-    "extra_packages": {}
+    "extra_packages": {
+      "hylograph-selection": "0.7.0"
+    }
   },
   "packages": {
     "aff": {
@@ -1213,8 +1215,8 @@
     },
     "hylograph-selection": {
       "type": "registry",
-      "version": "0.5.3",
-      "integrity": "sha256-X5x2KqHmGGJCxDJauyJFoBSEekW/ZRKxTm8Hvf096so=",
+      "version": "0.7.0",
+      "integrity": "sha256-Z0iE4rxSbcAI1b9/2ztyWh5t9WBA8XbEN4kqiURas10=",
       "dependencies": [
         "arrays",
         "colors",
@@ -1243,7 +1245,6 @@
         "typelevel-prelude",
         "unsafe-coerce",
         "web-dom",
-        "web-events",
         "web-html",
         "web-pointerevents",
         "web-uievents"
