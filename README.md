@@ -145,7 +145,8 @@ they are reserved for a sibling library. See `docs/SIBLING-LIBRARY.md`.
 
 - `AUTHORING.md` — the template every chart module follows. Read this before
   adding one.
-- `docs/SIBLING-LIBRARY.md` — the proposed `hylograph-layout-components` sibling.
+- `docs/SIBLING-LIBRARY.md` — the original proposal for the
+  `hylograph-layout-components` sibling, which now exists (not yet published).
 - `docs/FUTURE-SESSIONS.md` — the live backlog.
 
 ## Part of Hylograph
