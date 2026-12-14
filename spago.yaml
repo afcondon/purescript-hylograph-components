@@ -13,7 +13,7 @@ package:
     Hylograph HATS. Typed config records, Foldable-polymorphic data, a shared
     Theme, and coordinated-hover tooltips out of the box.
   publish:
-    version: 0.1.2
+    version: 0.1.3
     license: MIT
     location:
       githubOwner: afcondon
