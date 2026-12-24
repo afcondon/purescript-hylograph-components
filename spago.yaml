@@ -1,8 +1,7 @@
 workspace:
   packageSet:
-    registry: 87.4.0
-  extraPackages:
-    hylograph-selection: "2.0.0"
+    registry: 88.0.0
+  extraPackages: {}
 package:
   name: hylograph-components
   description: Ready-made chart components (bar, scatter, line, …) built on
