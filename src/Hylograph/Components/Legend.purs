@@ -39,7 +39,6 @@ import Data.Array as Array
 import Data.Foldable (class Foldable)
 import Data.Int as Int
 import Data.Maybe (Maybe(..))
-import Data.Ord (between)
 import Data.String.CodeUnits as StringCU
 import Effect.Aff.Class (class MonadAff)
 import Halogen as H
@@ -404,4 +403,3 @@ rampFrame
    . MonadAff m
   => H.Component query (FrameInput RampInput) output m
 rampFrame = mkFrame rampLegend
-

@@ -13,7 +13,7 @@ import Effect (Effect)
 import Effect.Console (log)
 import Hylograph.Components.Legend as Legend
 import Hylograph.Components.Theme (defaultTheme)
-import Hylograph.HATS (Attr(..), Tree(..))
+import Hylograph.HATS (Tree(..), attrName, attrValue, runLazy)
 import Hylograph.Internal.Element.Types (ElementType(..))
 import Test.Assert (assert')
 
@@ -23,11 +23,13 @@ drawn :: Tree -> Array Drawn
 drawn = case _ of
   Elem spec ->
     Array.cons { elemType: spec.elemType, attributes: map attribute spec.attrs } (Array.concatMap drawn spec.children)
-  _ -> []
+  Fragment trees -> Array.concatMap drawn trees
+  MkLazy someLazy -> drawn (runLazy someLazy)
+  -- A legend is drawn without folds.
+  MkFold _ -> []
+  Empty -> []
   where
-  attribute = case _ of
-    StaticAttr name value -> Tuple name value
-    ThunkedAttr name thunk -> Tuple name (thunk unit)
+  attribute attr = Tuple (attrName attr) (attrValue attr)
 
 ofType :: ElementType -> Array Drawn -> Array Drawn
 ofType elemType = Array.filter (\element -> element.elemType == elemType)
